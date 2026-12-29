@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bharat Radio — Gold Edition · 4 Blocks</title>
+<style>
+  :root{
+    --bg:#08080b; --card:#12121a; --card2:#1a1a25;
+    --line:rgba(212,175,55,.18); --line2:rgba(212,175,55,.34);
+    --txt:#f3eee1; --dim:#9b917e; --dim2:#6f6757;
+    --gold:#d4af37; --gold2:#f0d78c; --gold3:#8a6d1f; --live:#e5484d;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;}
+  body{padding-bottom:132px; min-height:100vh; position:relative;
+    background:
+      radial-gradient(700px 380px at 50% -120px, rgba(212,175,55,.16), transparent 70%),
+      radial-gradient(600px 300px at 100% 100%, rgba(212,175,55,.05), transparent 70%),
+      var(--bg);}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,.5) .5px, transparent .5px); background-size:4px 4px;}
+  .serif{font-family:Georgia,"Times New Roman","Noto Serif Devanagari",serif}
+
+  header{padding:20px 18px 8px; position:sticky; top:0; z-index:20; text-align:center;
+    background:linear-gradient(180deg, rgba(8,8,11,.98) 72%, rgba(8,8,11,0));}
+  .kicker{font-size:10px; letter-spacing:3.5px; color:var(--gold); text-transform:uppercase; font-weight:600}
+  .brand{display:flex; align-items:center; justify-content:center; margin-top:6px; position:relative}
+  .brand h1{font-size:clamp(22px, 7.4vw, 27px); margin:0; font-weight:400; letter-spacing:.5px; line-height:1.05; text-align:center}
+  .brand h1 em{font-style:normal; color:var(--gold2)}
+  .sub{font-size:12px; color:var(--dim); margin-top:6px; letter-spacing:.2px}
+
+  .searchwrap{margin-top:14px; display:flex; gap:10px}
+  .search{flex:1; display:flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:0 13px; transition:border-color .2s}
+  .search:focus-within{border-color:var(--gold)}
+  .search input{flex:1; background:transparent; border:0; outline:0; color:var(--txt); font-size:15px; padding:12px 0}
+  .search input::placeholder{color:var(--dim2)}
+  .iconbtn{background:var(--card); border:1px solid var(--line); color:var(--gold2); border-radius:14px;
+    width:48px; min-width:48px; cursor:pointer; font-size:17px; transition:transform .1s}
+  .iconbtn:active{transform:scale(.94)}
+
+  /* block nav: charo block ek hi line me — equal width, kuch cut nahi (Hick's law) */
+  .bnav{display:flex; gap:6px; padding:10px 14px 4px; position:relative; z-index:1}
+  .bchip{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px;
+    background:transparent; border:1px solid var(--line); color:var(--dim); border-radius:14px;
+    padding:7px 2px; cursor:pointer; transition:.15s}
+  .bchip b{font-family:Georgia,serif; font-style:italic; font-weight:400; font-size:16px; color:var(--gold2); line-height:1.05}
+  .bchip span{font-size:10.5px; letter-spacing:.2px; white-space:nowrap}
+  .bchip.on{background:linear-gradient(135deg,var(--gold2),var(--gold)); border-color:var(--gold); color:#1a1400}
+  .bchip.on b{color:#1a1400}
+
+  .statusline{padding:8px 18px 2px; color:var(--dim2); font-size:11px; letter-spacing:.6px; text-transform:uppercase;
+    display:flex; justify-content:space-between; gap:10px}
+  .statusline span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  main{padding:0 14px}
+
+  /* hero */
+  .hero{position:relative; border-radius:22px; padding:18px; margin:8px 0 18px; overflow:hidden;
+    border:1px solid var(--line2);
+    background:linear-gradient(160deg, #1c1707 0%, #12121a 55%, #0f0f16 100%);}
+  .hero::after{content:""; position:absolute; right:-40px; top:-40px; width:170px; height:170px; border-radius:50%;
+    background:radial-gradient(circle, rgba(212,175,55,.28), transparent 70%)}
+  .hero .tag{display:inline-flex; align-items:center; gap:6px; font-size:10px; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--gold2); border:1px solid var(--line2); padding:4px 10px; border-radius:999px}
+  .hero h2{font-size:24px; margin:12px 0 4px; font-weight:400; letter-spacing:.3px; line-height:1.15; position:relative; z-index:1}
+  .hero .hmeta{font-size:12px; color:var(--dim); position:relative; z-index:1}
+  .hero .hrow{display:flex; align-items:center; justify-content:space-between; margin-top:16px; position:relative; z-index:1}
+  .hero .hbtn{display:inline-flex; align-items:center; gap:9px; background:linear-gradient(135deg,var(--gold2),var(--gold));
+    color:#1a1400; border:0; border-radius:999px; padding:12px 22px; font-size:14px; font-weight:700; cursor:pointer;
+    letter-spacing:.4px; box-shadow:0 6px 22px rgba(212,175,55,.25); transition:transform .1s}
+  .hero .hbtn:active{transform:scale(.96)}
+  .hero .hlogo{width:62px; height:62px; border-radius:16px; overflow:hidden; background:var(--card2);
+    display:grid; place-items:center; font-size:22px; color:var(--gold2); border:1px solid var(--line)}
+  .hero .hlogo img{width:100%; height:100%; object-fit:cover}
+
+  /* resume strip: loss aversion / endowed recall */
+  .resume{display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:10px 13px; border-radius:14px;
+    border:1px dashed var(--line2); background:rgba(212,175,55,.05); font-size:12.5px; color:var(--dim)}
+  .resume b{color:var(--gold2); font-weight:600}
+  .resume button{margin-left:auto; background:var(--gold); color:#1a1400; border:0; border-radius:999px;
+    padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap}
+  .resume.hidden{display:none}
+
+  /* block section */
+  .block{margin:0 0 26px; scroll-margin-top:14px}
+  .bhead{padding:0 4px 10px}
+  .bhead .bk{font-size:9.5px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; font-weight:700}
+  .bhead h2{font-size:22px; margin:5px 0 3px; font-weight:400; letter-spacing:.3px}
+  .bhead p{margin:0; font-size:12px; color:var(--dim); line-height:1.5}
+  .bcount{float:right; font-size:11px; color:var(--dim2); letter-spacing:.5px; margin-top:6px}
+
+  /* rows */
+  .st{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--card);
+    border:1px solid rgba(255,255,255,.05); border-radius:16px; padding:11px 13px; margin-bottom:8px;
+    color:var(--txt); cursor:pointer; transition:border-color .18s, background .18s, transform .08s}
+  .st:active{transform:scale(.99); background:var(--card2)}
+  .st.playing{border-color:var(--gold); background:linear-gradient(90deg, rgba(212,175,55,.14), var(--card) 62%)}
+  .st.sel{border-color:var(--line2)}
+  .rank{width:20px; min-width:20px; text-align:center; font-size:13px; color:var(--dim2);
+    font-family:Georgia,serif; font-style:italic}
+  .st.playing .rank, .st.sel .rank{color:var(--gold2)}
+  .logo{width:48px; height:48px; min-width:48px; border-radius:50%; background:var(--card2); overflow:hidden;
+    display:grid; place-items:center; font-weight:700; font-size:15px; color:var(--gold2); border:1px solid var(--line)}
+  .logo img{width:100%; height:100%; object-fit:cover; display:block}
+  .meta{flex:1; min-width:0}
+  .meta b{display:block; font-size:15px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .meta small{display:block; color:var(--dim); font-size:11.5px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .votes{color:var(--gold3); font-size:11px}
+  .playicon{font-size:13px; color:var(--gold); width:26px; height:26px; border-radius:50%; border:1px solid var(--line2);
+    display:grid; place-items:center; transition:background .15s}
+  .eq{display:none; gap:2px; align-items:flex-end; height:16px; width:26px; justify-content:center}
+  .st.playing .eq{display:flex}
+  .st.playing .playicon{display:none}
+  .eq i{width:3px; background:var(--gold2); border-radius:2px; animation:eq .9s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.2s} .eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:4px}50%{height:15px}}
+  .empty{padding:30px 16px; text-align:center; color:var(--dim); font-size:14px}
+
+  /* aur dikhao: Zeigarnik / progressive disclosure */
+  .more{width:100%; background:transparent; border:1px dashed var(--line2); color:var(--gold2);
+    padding:12px; border-radius:14px; font-size:13px; cursor:pointer; letter-spacing:.3px}
+  .more:active{background:rgba(212,175,55,.08)}
+
+  /* player bar */
+  .player{position:fixed; left:0; right:0; bottom:0; z-index:30;
+    background:rgba(12,12,18,.96); border-top:1px solid var(--line2); backdrop-filter:blur(14px);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .prow{display:flex; align-items:center; gap:11px}
+  .plogo{width:46px; height:46px; border-radius:50%; background:var(--card2); overflow:hidden; display:grid;
+    place-items:center; font-weight:700; color:var(--gold2); font-size:14px; border:1px solid var(--line)}
+  .plogo img{width:100%; height:100%; object-fit:cover}
+  .pmeta{flex:1; min-width:0}
+  .pmeta b{display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pmeta small{display:block; color:var(--dim); font-size:11px; margin-top:1px; letter-spacing:.4px}
+  .pmeta small.live{color:var(--live)}
+  .pbtn{background:var(--card2); border:1px solid var(--line); color:var(--gold2); border-radius:50%;
+    width:40px; height:40px; font-size:14px; cursor:pointer; display:grid; place-items:center; transition:transform .1s}
+  .pbtn:active{transform:scale(.92)}
+  .pbtn.main{width:52px; height:52px; background:linear-gradient(135deg,var(--gold2),var(--gold));
+    border-color:var(--gold); color:#1a1400; font-size:19px; box-shadow:0 6px 22px rgba(212,175,55,.28)}
+  .vol{display:flex; align-items:center; gap:9px; margin-top:9px}
+  .vol input{flex:1; accent-color:var(--gold); height:3px}
+  .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:146px; background:#241a10;
+    border:1px solid #7a5a2a; color:#f0d9a8; padding:10px 16px; border-radius:12px; font-size:13px;
+    z-index:40; max-width:90%; display:none; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  footer{padding:18px 18px 6px; color:var(--dim2); font-size:10.5px; text-align:center; line-height:1.7; letter-spacing:.3px}
+  .rule{height:1px; background:linear-gradient(90deg, transparent, var(--line2), transparent); margin:14px 18px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">✦ &nbsp;India · Live Radio · Gold&nbsp; ✦</div>
+  <div class="brand">
+    <h1 class="serif">Bharat <em>Radio</em></h1>
+  </div>
+  <div class="sub">4 blocks, 250 stations — Hindi, Tamil aur baaki India.</div>
+  <div class="searchwrap">
+    <div class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9b917e" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Station, bhasha ya state…" autocomplete="off">
+    </div>
+    <button class="iconbtn" id="refresh" title="Live list refresh karo">⟳</button>
+  </div>
+</header>
+
+<div class="bnav" id="bnav"></div>
+<div class="statusline"><span id="count">Loading stations…</span><span id="src"></span></div>
+<main id="list"></main>
+<div class="rule"></div>
+<footer>
+  <div>Streams: Radio Browser (radio-browser.info) — public online radio stations ke direct links.</div>
+  <div id="stamp">Build 2026-12-29 · v7 · Title Center Clean</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="player" id="player">
+  <div class="prow">
+    <div class="plogo" id="plogo">♪</div>
+    <div class="pmeta">
+      <b id="pname">Koi station select karo</b>
+      <small id="pstat">Ready</small>
+    </div>
+    <button class="pbtn" id="prev" title="Pichla">⏮</button>
+    <button class="pbtn main" id="toggle" title="Play / Pause">▶</button>
+    <button class="pbtn" id="next" title="Agla">⏭</button>
+  </div>
+  <div class="vol">
+    <span style="color:var(--dim);font-size:13px">🔊</span>
+    <input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+</div>
+
+<script>
+const STATIONS = [{"n":"Hindi Gold Radio","u":"https://azuracast.vibesounds.in:8010/radio.mp3","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/07/hindi-gold-radio.jpg","v":96,"c":2069},{"n":"BIG 92.7 FM","u":"https://stream.zeno.fm/dbstwo3dvhhtv","l":"hindi","s":"Jammu and Kashmīr","b":128,"f":"https://bigfmindia.com/wp-content/themes/big-fm/assets/images/favicon.png","v":59,"c":1375},{"n":"Bollywood Gaane Purane","u":"https://stream.zeno.fm/6n6ewddtad0uv","l":"","s":"","b":128,"f":"https://mytuner.global.ssl.fastly.net/media/tvos_radios/ppqbgfej6skx.jpeg","v":137,"c":1241},{"n":"Diverse FM","u":"https://carol.epichosts.co.uk:8570/;","l":"hindi","s":"","b":64,"f":"https://onlineradiohub.com/wp-content/uploads/2023/05/diverse-fm-hindi.jpg","v":92,"c":1071},{"n":"kishorekumarradio","u":"https://stream.zeno.fm/0ghtfp8ztm0uv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/kishorekumarradio.jpg","v":42,"c":895},{"n":"MY RADIO DJ","u":"http://stream.zeno.fm/84h97t3ewg0uv","l":"hindi","s":"West Bengal","b":128,"f":"http://zeno.fm/favicon.ico","v":114,"c":884},{"n":"Kumar Sanu Radio","u":"https://stream-164.zeno.fm/shxt7qxapy8uv","l":"","s":"","b":128,"f":"https://vividhbharati.in/uploads/kumar-sanu-songs.jpg","v":41,"c":711},{"n":"Radio Hungama Bollywood Dil Se","u":"https://stream.zeno.fm/143d7gty24zuv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/02/bollywood-dilse.jpg","v":47,"c":654},{"n":"Bollywood 2010's","u":"https://drive.uber.radio/uber/bollywood2010s/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":37,"c":607},{"n":"Chillwave Radio","u":"https://radio.rklab.co.in/stream.mp3","l":"english","s":"","b":320,"f":"https://white-reasonable-meadowlark-810.mypinata.cloud/ipfs/bafkreif4vlq4yuy5rpfzpn4xa4tkqf3grmqwara2jckhynvlnnzrpqup4u","v":55,"c":585},{"n":"MY CLUB REMIX","u":"http://stream.zeno.fm/u7eee0hyzp8uv","l":"bengali","s":"","b":128,"f":"http://zeno.fm/favicon.ico","v":53,"c":550},{"n":"Nostalgic Bollywood 90s","u":"https://www.desizoneradio.com/relay3","l":"hindi","s":"","b":128,"f":"","v":27,"c":498},{"n":"Filmy Mirchi","u":"https://stream-142.zeno.fm/6n6ewddtad0uv?zs=cKmM_ShzRUaR2AGnxhugOg","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/05/filmy-mirchi-hindi.jpg","v":23,"c":453},{"n":"Radio BollyFm","u":"http://stream.radiobollyfm.in:8201/hd?t=1526570335","l":"hindi","s":"West Bengal","b":128,"f":"","v":88,"c":436},{"n":"evergreen-tamil-radio","u":"https://stream.zeno.fm/2fhh49f3zf8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/evergreen-tamil-radio.jpg","v":29,"c":431},{"n":"90s-tamil-melodies","u":"https://stream.zeno.fm/tqnws2eafwzuv.aac","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/90hd.jpg","v":17,"c":407},{"n":"60sforever","u":"https://stream.zeno.fm/btrks671ynhvv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/60sforever.jpg","v":21,"c":370},{"n":"Free FM Top 100 India","u":"https://stream.zeno.fm/a5h7vfret68uv","l":"english","s":"Delhi","b":128,"f":"https://cdn.instant.audio/images/logos/emisora-org-es/free-top-100.png","v":16,"c":364},{"n":"bombaybeats","u":"https://strmreg.1.fm/bombaybeats_mobile_mp3","l":"hindi","s":"","b":256,"f":"https://radiosindia.com/images/bombaybeats.jpg","v":38,"c":317},{"n":"Radio Retro Bollywood 90s","u":"https://stream-143.zeno.fm/fdgs82xkzhhvv","l":"hindi","s":"","b":128,"f":"","v":23,"c":314},{"n":"Radio Mirchi 98.3 Chennai","u":"https://listen.openstream.co/4543/audio","l":"tamil","s":"Tamil Nādu","b":128,"f":"","v":4,"c":307},{"n":"Hits Of Lata Mangeshkar","u":"http://stream.zeno.fm/g95zm67prfhvv","l":"english","s":"Gujarāt","b":128,"f":"","v":28,"c":302},{"n":"Fnf.Fm Hindi","u":"http://192.99.8.192:5032/;stream","l":"hindi","s":"","b":64,"f":"","v":37,"c":299},{"n":"Radio Mirchi masti","u":"http://162.244.80.118:9460/stream.mp3","l":"hindi","s":"","b":64,"f":"","v":27,"c":296},{"n":"Radio Hotstar","u":"https://leo.streamerr.co/8004/stream","l":"hindi","s":"","b":128,"f":"https://radiohotstar.com/logo.png","v":15,"c":295},{"n":"Hits Of Mohammed Rafi","u":"http://stream.zeno.fm/0zkr7x8ztm0uv","l":"english","s":"Gujarāt","b":128,"f":"","v":27,"c":277},{"n":"Radio Gaana","u":"https://sp14.instainternet.com/8044/stream","l":"hindi","s":"","b":96,"f":"https://radiohotstar.com/logo2.png","v":11,"c":275},{"n":"80s-tamil-hits","u":"https://stream.zeno.fm/48w230kx8vzuv.aac","l":"tamil","s":"","b":64,"f":"https://liveradios.in/wp-content/uploads/80slogo.jpg","v":7,"c":270},{"n":"Radio Udaan","u":"https://stream.radioudaan.com/listen/radio_udaan/radio.mp3","l":"hindi","s":"Delhi","b":256,"f":"https://radioudaan.com/sites/default/files/Radioudaan%20small%202_0.png","v":11,"c":257},{"n":"Radio Retro Bollywood","u":"https://stream.zeno.fm/v2zfmxef798uv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/06/radio-retro-bollywood.jpg","v":19,"c":237},{"n":"sun-tamil-radio","u":"https://stream.zeno.fm/yavek61461zuv.aac","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/suntamilradio.jpg","v":12,"c":233},{"n":"Goldy Mukesh","u":"https://stream.zeno.fm/t39watus1p8uv","l":"","s":"","b":112,"f":"https://zeno.fm/static/icons/apple-icon-120x120.png","v":52,"c":223},{"n":"Goldy Evergreen","u":"https://stream.zeno.fm/n2fd0edh9k8uv","l":"","s":"","b":112,"f":"","v":35,"c":208},{"n":"Radio Masti","u":"https://stream.zeno.fm/88thk459f0hvv","l":"english","s":"","b":128,"f":"https://ui-avatars.com/api/?name=Radio+Masti&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true","v":29,"c":203},{"n":"tamil-latest-hits-radio","u":"https://stream.zeno.fm/dkxftg6k7tzuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/tamillatesthits.jpg","v":10,"c":200},{"n":"goldenvoiceradio","u":"https://stream.zeno.fm/s3sqemewrg0uv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/goldenvoicefm.jpg","v":31,"c":196},{"n":"Big FM Tamil 92.7","u":"http://radios.crabdance.com:8002/4","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://www.bigfmindia.com/wp-content/themes/big-fm/assets/images/logo.png","v":9,"c":196},{"n":"Bollywood_Dance","u":"http://drive.uber.radio/uber/bollywooddance/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":35,"c":195},{"n":"Mohammed Rafi","u":"https://stream.zeno.fm/6yqvumgfxtzuv","l":"hindi","s":"","b":128,"f":"","v":21,"c":195},{"n":"Hits Of Bollywood","u":"http://stream.zeno.fm/8ty8szwpwfeuv","l":"","s":"Gujarāt","b":128,"f":"","v":39,"c":189},{"n":"News Radio (India)","u":"https://a2.asurahosting.com:8160/radio.mp3","l":"english","s":"Karnātaka","b":192,"f":"","v":5,"c":185},{"n":"Bollywood 2000's Radio","u":"https://drive.uber.radio/uber/bollywood2000s/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":9,"c":181},{"n":"Hindi Retro Hits Radio","u":"https://stream-006.zeno.fm/v2zfmxef798uv","l":"english","s":"","b":128,"f":"https://ui-avatars.com/api/?name=Hindi+Retro+Hits+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true","v":13,"c":177},{"n":"big-fm-tamil","u":"https://stream.zeno.fm/r2gn1pgm4qruv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/bigfm.jpg","v":4,"c":176},{"n":"tamil-panpalai","u":"https://tamilpanpalai.radioca.st/ind","l":"tamil","s":"","b":64,"f":"https://liveradios.in/wp-content/uploads/Tamil-Panpalai.jpg","v":10,"c":170},{"n":"Hello FM 106.4","u":"https://listen.openstream.co/4428/audio","l":"tamil","s":"Tamil Nādu","b":128,"f":"","v":4,"c":170},{"n":"friendstamilfm","u":"https://usa15.fastcast4u.com/proxy/tammus00?mp=/;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/friendstamilfm.jpg","v":14,"c":165},{"n":"Swachh Radio Navi Mumbai","u":"https://stream.zeno.fm/4dycn4hmffhvv","l":"english","s":"","b":128,"f":"https://ui-avatars.com/api/?name=Swachh+Radio+Navi+Mumbai&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true","v":29,"c":161},{"n":"Radio Digital Malayali","u":"https://radio.digitalmalayali.in/listen/stream/radio.mp3","l":"malayalam","s":"Kerala","b":128,"f":"https://radio.digitalmalayali.in/static/uploads/album_art.1688135987.jpg","v":2,"c":160},{"n":"Kalai Fm-TAMIL","u":"https://stream.zenolive.com/2vghnwshsqzuv.aac","l":"tamil","s":"Tamil Nādu","b":128,"f":"","v":6,"c":160},{"n":"bollywoodandbeyond","u":"https://s6.yesstreaming.net/proxy/john1237?mp=/live","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/bollywoodandbeyond.jpg","v":26,"c":160},{"n":"AR RADIO","u":"https://free.rcast.net/200660","l":"hindi","s":"Kerala","b":32,"f":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZT6Uh6lT5MORtAn1hchpzhFZlLJnzSNnhTpIL_Bli3yBRVbHgJYhseO4nv6CfwIaKmrZCPkFAwDzIlcLInL_fS31R05_4fTtJ9LG4ZhKlwD4P0NsOTxAXLQ-1itq-bYbPp5MjoT0fqT_de4K0GfRwz7ECeP5Vv2DAF-GN8KAGCfAV4ygZrqRRBwdCjVTU/s302/AR%20RADIO%20LOGO.png","v":1,"c":159},{"n":"Chillax FM","u":"http://stream.zeno.fm/ohhsihm2byluv","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisy6iNaFDoUKtQPQcO-YD2f5j92rd8AhtYaVdQnCinTKwmkir5ZVzgdVbCZ0ZkxLl3qgtP8kKsyw58m_wvis_b7AKEkojn2It2F1Ab081_VjKTWtMOYD-PIWQYPPNNcv7Vh3krrDTNIUeLBcpK4LgIEgGLIFGdFF4Atd6KxrDht18Zt7DAEfrHRPio0_Q/s320/71395ustamilfm.png","v":5,"c":136},{"n":"89-4-tamil-fm","u":"https://centova.aarenworld.com/proxy/894tamilfm/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/894tamilfm.jpg","v":7,"c":132},{"n":"JN FM TAMIL CLASSIC","u":"http://stream.zeno.fm/qkdmq6d7kfhvv","l":"tamil","s":"","b":128,"f":"https://www.wix.com/favicon.ico","v":12,"c":124},{"n":"Radio City 91.1 Chennai","u":"https://listen.openstream.co/4426/audio","l":"tamil","s":"Tamil Nādu","b":64,"f":"","v":1,"c":108},{"n":"sooriyanfm","u":"https://radio.lotustechnologieslk.net:8006/;stream.mp3","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/sooryanfm.jpg","v":5,"c":102},{"n":"M S Viswanathan FM","u":"http://stream.zeno.fm/x7wc1xgllvsvv","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwqztnsBno8KcNO7blVqWQwgYK0VMOoE2Nh5js4eh2vu2BBMkOs-D5fb5JQe_gCaSI5Tv0incU7YSEBg1nOleOwOquq8xJkJoxewYYcafwtOM_0ghnmc6EGWs1BfCLs42c2amLKlz79IBz9yevPZxAYfRYo_CIT4al4f0rDZrweo5dv4hGHvgIkfOXR78/s320/msv.png","v":4,"c":99},{"n":"instrumental-music-radio","u":"https://azuracast.vibesounds.in:8030/radio.mp3","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/instrumental.jpg","v":6,"c":94},{"n":"KS CHITRA","u":"https://stream-46.zeno.fm/aad4e51qz7zuv?zs=KFvl1-YuQkuqY2m7VeO4hQ","l":"tamil","s":"","b":80,"f":"https://liveradios.in/wp-content/uploads/output-onlinepngtools-1-150x150.png","v":3,"c":93},{"n":"thendral-fm-radio","u":"https://stream.zeno.fm/xzt706p3h2zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/thendral-fm.jpg","v":4,"c":78},{"n":"chellam-fm","u":"https://sugu.radioca.st/stream/;stream/1","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/chellamfm.jpg","v":4,"c":76},{"n":"britishindiantamilradio","u":"https://hello.citrus3.com:2020/stream/britishindiantamilradio","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/britishindian.jpg","v":3,"c":69},{"n":"vagai-tamil-fm","u":"https://vtfm2020-vtfm.radioca.st/stream","l":"tamil","s":"","b":96,"f":"https://liveradios.in/wp-content/uploads/vtfm.gif","v":3,"c":68},{"n":"AURAL RADIO KERALA","u":"https://live.auralradiokerala.in/auralradio/mp3","l":"english","s":"Kerala","b":0,"f":"","v":1,"c":65},{"n":"Radio Paramankurichi Tamil","u":"http://proxima.shoutca.st:8009/stream","l":"tamil","s":"","b":128,"f":"","v":4,"c":64},{"n":"cityfmtamil","u":"https://stream.zeno.fm/r4znzpvskchvv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/cityfmtamil.jpg","v":3,"c":60},{"n":"tamil-amuthu-trichy-radio","u":"https://stream.zeno.fm/feyrkb9htp8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/trichy.jpg","v":4,"c":58},{"n":"swiss-tamil-radio","u":"https://usa19.fastcast4u.com/swiss","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/swisstamilradio.png","v":3,"c":58},{"n":"tubetamilfm","u":"http://stream.zeno.fm/p5k41f436qzuv","l":"tamil","s":"","b":64,"f":"https://radiosindia.com/images/tubetamilfm.jpg","v":3,"c":55},{"n":"tamil-amuthu-mellisai-radio","u":"https://stream.zeno.fm/bfh4ywts2f8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/mellisai.jpg","v":2,"c":49},{"n":"tamil-2021-latest-hits","u":"https://stream.zeno.fm/dkxftg6k7tzuv.aac","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/hdlogo.jpg","v":3,"c":47},{"n":"tamil-amuthu-bakthi-radio","u":"https://stream.zeno.fm/bpc3ucypmm0uv","l":"tamil","s":"","b":32,"f":"https://liveradios.in/wp-content/uploads/tamilamuthubhakthi.jpg","v":2,"c":45},{"n":"ks-chitra-radio","u":"https://stream.zeno.fm/aad4e51qz7zuv","l":"tamil","s":"","b":80,"f":"https://liveradios.in/wp-content/uploads/ks-chitra.jpg","v":1,"c":42},{"n":"eaglefm","u":"https://streaming.radio.co/sf833cd785/listen","l":"tamil","s":"","b":192,"f":"https://radiosindia.com/images/eaglefm.jpg","v":3,"c":42},{"n":"friendstamilchatfm","u":"https://usa3.fastcast4u.com/proxy/dhayanib?mp=/;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/friendstamilchatfm.jpg","v":4,"c":41},{"n":"thambifm","u":"https://stream.zeno.fm/r1m0u429e2zuv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/thambifm.jpg","v":3,"c":40},{"n":"harrisjayarajradio","u":"https://stream.zeno.fm/0bhsthssutzuv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/harrisjayaraj.jpg","v":1,"c":39},{"n":"JN FM TAMIL","u":"http://stream.zeno.fm/0wck59rarchvv","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://www.wix.com/favicon.ico","v":2,"c":39},{"n":"tamil-amuthu-madurai-radio","u":"https://stream-156.zeno.fm/utmhndkgtp8uv?zs=J185Dl-ASQW-m1uTNJ2mUg","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/tamil-amauthu-madurai.jpg","v":2,"c":36},{"n":"minnalfm","u":"https://playerservices.streamtheworld.com/api/livestream-redirect/MINNAL_FMAAC.aac","l":"tamil","s":"","b":64,"f":"https://radiosindia.com/images/minnalfm.jpg","v":2,"c":36},{"n":"tamilkaterumbufm","u":"https://tamilkaterumbufm-prabak78.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/tamilkaterumbufm.jpg","v":1,"c":34},{"n":"jeifm","u":"https://usa3.fastcast4u.com/proxy/jeifm?mp=/1","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/jeifm.jpg","v":1,"c":32},{"n":"isai-fm","u":"https://stream.zeno.fm/7b78sdv2x1zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/isai-fm.jpg","v":2,"c":31},{"n":"mohanhits","u":"https://stream.zeno.fm/wkqvzsg1238uv","l":"tamil","s":"","b":64,"f":"https://radiosindia.com/images/mohan-radio.jpg","v":1,"c":31},{"n":"mellisai-fm","u":"https://stream.zeno.fm/e9hsbbbey4zuv","l":"tamil","s":"","b":96,"f":"https://liveradios.in/wp-content/uploads/mellisaifm.jpg","v":1,"c":30},{"n":"slbc-tamil-national-service","u":"https://stream.zeno.fm/xekhrn4zetzuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/slbctamil.jpg","v":1,"c":29},{"n":"Vijay FM","u":"http://136.243.44.41:8513/stream","l":"tamil","s":"Tamil Nādu","b":128,"f":"","v":2,"c":29},{"n":"muthamil-fm-88-9-hd3","u":"https://ec4.yesstreaming.net:1990/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/muthamilfm.jpg","v":1,"c":28},{"n":"trt-tamil-oli","u":"https://radio13.pro-fhi.net:19236/stream.mp3","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/TRTTamilOli_2.jpg","v":2,"c":28},{"n":"Sweety FM","u":"https://centova71.instainternet.com/proxy/sweetyfm?mp=/stream2","l":"tamil","s":"","b":160,"f":"https://onlineradiohub.com/wp-content/uploads/2023/10/sweety-fm.jpg","v":1,"c":27},{"n":"Om Radio Singapore","u":"https://playerservices.streamtheworld.com/api/livestream-redirect/OMRADIO_S01AAC_SC","l":"tamil","s":"","b":64,"f":"https://onlineradiohub.com/wp-content/uploads/2024/01/om-radio.jpg","v":0,"c":26},{"n":"Tamil Catholic Radio தமிழ் கத்தோலிக்க வானொலி","u":"https://listen.radioking.com/radio/224683/stream/268186","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://play-lh.googleusercontent.com/OktOQTkFNJipclQKPmnG9fz81wdi6jYPm8oWpaovt0xDT9yBtkLJUL9UiL_Ux5xEaVE3OLDL64RZ6-Wr7kBSyw=s256","v":0,"c":26},{"n":"isaiyaruvifm","u":"https://cp1.hostcrate.com/8910/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/isaiyaruvifm.jpg","v":1,"c":25},{"n":"pozhil-fm","u":"https://stream.zeno.fm/ssnf4ya44d0uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/pozhilfm.jpg","v":1,"c":25},{"n":"cheemaifm","u":"https://stream.zeno.fm/oogj1rc9cdctv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/cheemaifm.jpg","v":2,"c":25},{"n":"tamilcomedyradio","u":"https://stream.zeno.fm/tmgktm50dzzuv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/tamilcomedyradio.jpg","v":1,"c":24},{"n":"tamil-amuthu-radio","u":"https://stream.zeno.fm/p88vvwd0gm0uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/tamilamuthuradio.jpg","v":0,"c":24},{"n":"ibctamil","u":"https://rbx2.hnux.com/http://10454.cloudrad.io:6176/;stream.mp3","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/ibctamil.jpg","v":0,"c":24},{"n":"Mohan Radio","u":"https://psrlive4.listenon.in/mohan?station=mohanradio","l":"tamil","s":"Tamil Nādu","b":48,"f":"","v":0,"c":23},{"n":"asal-fm","u":"https://stream.zeno.fm/pzgws1kc41zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/asalfm.jpg","v":0,"c":23},{"n":"yaazhisai-fm","u":"https://stream.zeno.fm/nxb2dpmmhm8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/yaazhisai.jpg","v":0,"c":23},{"n":"vasantham-fm","u":"https://cp12.serverse.com/proxy/vasanthamfm?mp=/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/vasanthamfm.jpg","v":0,"c":23},{"n":"thentamilradio","u":"https://usa9.fastcast4u.com/proxy/thentamilfm?mp=/;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/thentamilfm.jpg","v":1,"c":22},{"n":"Tamil Top 100","u":"https://stream.zeno.fm/1hwkbanbz3stv","l":"tamil","s":"","b":128,"f":"","v":0,"c":22},{"n":"Shiva Tattvam","u":"https://radio.shaivam.org/listen/shiva-tattvam/radio.mp3","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://shaivam.org/images/shaivam-logo-2015.png","v":0,"c":21},{"n":"Vanavilfm - Radio Maestro","u":"https://s7.yesstreaming.net:8092/stream","l":"tamil","s":"","b":192,"f":"https://vanavilfm.com/wp-content/uploads/2020/10/vanavilfmlogo-Z-300x104.png","v":0,"c":21},{"n":"ajithfm","u":"https://stream.zeno.fm/ntkhu40k17zuv","l":"tamil","s":"","b":48,"f":"https://radiosindia.com/images/ajithfm.jpg","v":0,"c":21},{"n":"tamil-amuthu-kovilpatti-radio","u":"https://stream.zeno.fm/4cmhxc3ktp8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/kovilpatti.jpg","v":0,"c":20},{"n":"muthamilradio","u":"https://ec2.yesstreaming.net:2540/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/muthamilradio.jpg","v":1,"c":20},{"n":"Thandora FM","u":"https://stream-152.zeno.fm/7us8bucomafvv?zs=yRwr3HQaTluoJBVRZ_grUA","l":"tamil","s":"Tamil Nādu","b":128,"f":"","v":0,"c":20},{"n":"a9radiooldhits","u":"https://a9oldhits-a9media.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/a9radio.jpg","v":0,"c":20},{"n":"tamil-amuthu-nellai-radio","u":"https://stream.zeno.fm/gdkvpstgtp8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/tamilamuthunellai.jpg","v":0,"c":19},{"n":"germantamilfm","u":"https://gtr-unicast2u.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/germantamilfm.jpg","v":1,"c":19},{"n":"vadivelucomedyradio","u":"https://stream.zeno.fm/02n962ezyp8uv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/vadivelucomedy.jpg","v":0,"c":19},{"n":"eye-tamil-radio","u":"https://streams.radio.co/s937ac5492/listen","l":"tamil","s":"","b":96,"f":"https://liveradios.in/wp-content/uploads/itamil.jpg","v":0,"c":19},{"n":"tamilrockyfm","u":"https://centova71.instainternet.com/proxy/tamilrockyfm?mp=/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/tamilrockyfm.jpg","v":0,"c":19},{"n":"Vanavilfm - ARR Radio","u":"https://s7.yesstreaming.net:8038/stream","l":"tamil","s":"","b":128,"f":"","v":0,"c":19},{"n":"arnicityfm","u":"https://usa9.fastcast4u.com/proxy/arnifm?mp=/1","l":"tamil","s":"","b":64,"f":"https://radiosindia.com/images/arnicityfm.jpg","v":0,"c":19},{"n":"tamil-amuthu-sivakasi-radio","u":"https://stream.zeno.fm/nxggffwgtp8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/sivakasi.jpg","v":0,"c":18},{"n":"arumbu-fm","u":"https://stream.zeno.fm/22db1xmde2zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/arumbufm.jpg","v":0,"c":18},{"n":"vasantha-ragam-fm","u":"https://stream.zeno.fm/xpbsngksa2zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/vasantha-ragam.jpg","v":0,"c":18},{"n":"time-fm","u":"https://neramfm.com:8000/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/timefm.jpg","v":0,"c":18},{"n":"thenaruvifm","u":"https://thenaruvivaanoli.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/thenaruvifm.jpg","v":0,"c":18},{"n":"tamilaruvifm","u":"https://servidor18-4.brlogic.com:7740/live","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/tamilaruvifm.jpg","v":1,"c":18},{"n":"abinayamfm","u":"https://usa11.fastcast4u.com/proxy/ajaydk?mp=/;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/abinayamfm.jpg","v":0,"c":17},{"n":"tamil-amuthu-covai-radio","u":"https://stream.zeno.fm/dzxv07vktp8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/kovai.jpg","v":0,"c":17},{"n":"Thiruneriya Thamizhosai","u":"https://radio.shaivam.org/listen/thiruneriya-thamizhosai/radio.mp3","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://shaivam.org/images/shaivam-logo-2015.png","v":0,"c":17},{"n":"VSVP Tech FM","u":"http://stream.zeno.fm/egprld1sdsvvv","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgb6SQ3SwkBgpTzvgG26sWwo0dNi1LgJRDFo6LBuTqjpKP7Ow2EARBTVblwtCkTUVaJU0RaPgpq9My68oxICT4Erj8S9318ZIdjmUsXYzlQcxrSGMm6iE6D9s_orL_VMklRGXNm5W_fHFf1lL4U4yJm-DHGs15-VX5d_LSzKYDB-p8kPcKsDIA_HcJHu4E/s170/image%20(1).png","v":0,"c":16},{"n":"oli-fm","u":"https://playerservices.streamtheworld.com/api/livestream-redirect/OLI968FMAAC.aac","l":"tamil","s":"","b":48,"f":"https://liveradios.in/wp-content/uploads/olifmnew.jpg","v":0,"c":16},{"n":"dharisanam-fm","u":"https://stream.zeno.fm/b741tfumhm8uv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/Dharisanam-FM.jpg","v":0,"c":16},{"n":"Covai FM","u":"https://stream.zeno.fm/kzd2e3tx24zuv","l":"tamil","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/12/covai-fm.jpg","v":0,"c":16},{"n":"leaderfm","u":"https://stream.zeno.fm/wg4b845c2wzuv","l":"tamil","s":"","b":192,"f":"https://radiosindia.com/images/theleaderfm.jpg","v":1,"c":15},{"n":"ullasam-fm","u":"https://eu10.fastcast4u.com:6740/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/ullasam-fm.jpg","v":1,"c":15},{"n":"pollachifm","u":"https://stream.zeno.fm/f29eh57d3qzuv","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/pollachifm.jpg","v":0,"c":15},{"n":"anbu-fm","u":"https://stream.zeno.fm/c2p4f1np4bruv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/anbufm.jpg","v":0,"c":15},{"n":"pudugai-isai-fm","u":"https://pudhugaisaifm-prabak78.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/pudugaiisaifm.jpg","v":0,"c":15},{"n":"Thenisai Tamil Thendral","u":"https://stream.zeno.fm/n4lxbjvul4yvv","l":"tamil","s":"","b":128,"f":"","v":0,"c":15},{"n":"yugamradio","u":"https://s6.yesstreaming.net:19012/stream;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/yugamradio.jpg","v":2,"c":15},{"n":"yugam-radio","u":"https://s6.yesstreaming.net:19012/stream","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/yugamradio.jpg","v":1,"c":14},{"n":"thayagamradio","u":"https://s3.yesstreaming.net:17045/stream","l":"tamil","s":"","b":320,"f":"https://radiosindia.com/images/thayagamradio.jpg","v":1,"c":14},{"n":"imaifm","u":"https://centova71.instainternet.com/proxy/imaifmradio?mp=/stream","l":"tamil","s":"","b":320,"f":"https://radiosindia.com/images/imaifm.jpg","v":0,"c":14},{"n":"mazhai-fm","u":"https://stream.zeno.fm/yu4c9ms3h2zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/mazhai-fm.jpg","v":0,"c":14},{"n":"magizhchifm","u":"https://usa15.fastcast4u.com/proxy/magizhchifm?mp=/1","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/magizhchifm.jpg","v":1,"c":14},{"n":"chillaxfm","u":"https://stream.zeno.fm/ohhsihm2byluv?","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/chillaxfm.jpg","v":0,"c":14},{"n":"Isai Thentral Tamil Radio","u":"https://stream.zeno.fm/bduvrqyn54zuv","l":"tamil","s":"","b":128,"f":"","v":0,"c":14},{"n":"subikshafm","u":"https://usa8.fastcast4u.com/proxy/subikshafm?mp=/1","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/subikshafm.jpg","v":1,"c":13},{"n":"sirpifm","u":"https://sirpifmhd-unicast2u.radioca.st/stream","l":"tamil","s":"","b":64,"f":"","v":0,"c":13},{"n":"numtamilradio","u":"http://usa15.fastcast4u.com/proxy/tammus00?mp=/;","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/numtamilradio.jpg","v":1,"c":13},{"n":"Universal Health Radio (தமிழ்)","u":"https://radio.universalhealthradio.org/uhr-ta.mp3","l":"tamil","s":"","b":0,"f":"https://universalhealthradio.org/favicon.png","v":0,"c":13},{"n":"Shaiva Lahari","u":"https://15113.live.streamtheworld.com/SP_R2925215_SC","l":"tamil","s":"","b":128,"f":"","v":0,"c":13},{"n":"americantamilradio","u":"https://cp11.serverse.com/proxy/hgsmgluv?mp=/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/americantamilradio.jpg","v":0,"c":13},{"n":"a9radionewhits","u":"https://a9newhits-a9media.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/a9radio.jpg","v":0,"c":12},{"n":"thambi-fm","u":"https://stream.zeno.fm/zsmqq429e2zuv","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/thambifm.jpg","v":0,"c":12},{"n":"inbathamiloli","u":"https://usa7.fastcast4u.com/proxy/ozmediae?mp=/1","l":"tamil","s":"","b":56,"f":"https://radiosindia.com/images/inbathamiloli.jpg","v":1,"c":12},{"n":"pattas-radio","u":"https://usa2.fastcast4u.com/proxy/tamilsun?mp=/;","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/pattas-radio-1.jpg","v":0,"c":12},{"n":"radioparamankurichi","u":"https://vpmurugun.radioca.st/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/radioparamankurichi.jpg","v":0,"c":12},{"n":"ThirudaN FM","u":"https://usa3.fastcast4u.com/proxy/thirudanfm?mp=/1","l":"tamil","s":"Tamil Nādu","b":128,"f":"https://thirudanfm.com/favicon.ico","v":0,"c":12},{"n":"radio-vaanam","u":"https://fra-ranger01.dedicateware.com:8008/stream","l":"tamil","s":"","b":192,"f":"https://liveradios.in/wp-content/uploads/radiovaanam.jpg","v":0,"c":11},{"n":"mtrfm","u":"https://radio.mediacp.eu/stream/mtr-fm/stream","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/mtrfm.jpg","v":0,"c":11},{"n":"healer-radio","u":"https://c13.radioboss.fm:8552/healerradio","l":"tamil","s":"","b":64,"f":"https://liveradios.in/wp-content/uploads/Healer.jpg","v":0,"c":11},{"n":"tamil-amuthu-chennai-radio","u":"https://stream.zeno.fm/k9e5pmbktp8uv","l":"tamil","s":"","b":32,"f":"https://liveradios.in/wp-content/uploads/Tamil-Amuthu-Chennai-Radio.jpg","v":0,"c":11},{"n":"Kodairagam FM","u":"https://server1.mahamediacast.com/proxy/kodairagam/stream","l":"tamil","s":"","b":128,"f":"","v":0,"c":10},{"n":"Radio Beat Love","u":"https://listen.openstream.co/5770/audio","l":"tamil","s":"","b":192,"f":"","v":0,"c":10},{"n":"sahara-fm","u":"https://azuracast.vibesounds.in:8000/radio.mp3","l":"tamil","s":"","b":128,"f":"https://liveradios.in/wp-content/uploads/saharafm.jpg","v":1,"c":10},{"n":"lankasrifm","u":"https://rbx2.hnux.com/http://5984.cloudrad.io:8032/;stream.mp3","l":"tamil","s":"","b":128,"f":"https://radiosindia.com/images/lankasrifm.jpg","v":0,"c":10},{"n":"mirchitop20","u":"https://drive.uber.radio/uber/bollywoodnow/icecast.audio","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/mirchitop20.jpg","v":14,"c":153},{"n":"News Radio Hindi (न्यूज़ रेडियो हिंदी)","u":"https://a1.asurahosting.com/listen/news_radio_hindi/radio.mp3","l":"hindi","s":"Karnātaka","b":192,"f":"https://newsradio.live/assets/app-icon-512.png","v":7,"c":140},{"n":"MixiFy Evergreen Hits","u":"https://server.mixify.in:8010/","l":"hindi","s":"","b":64,"f":"https://onlineradiohub.com/wp-content/uploads/2023/12/mixiFy-evergreen-hits.jpg","v":16,"c":139},{"n":"Desi Hits 2000s","u":"https://www.desizoneradio.com/relay2","l":"hindi","s":"","b":128,"f":"","v":4,"c":118},{"n":"Bhajans Radio Guyana","u":"https://s5.citrus3.com:8148/stream","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/07/bhajan-radio-guyana.jpg","v":7,"c":111},{"n":"Classic Radio Bhakti Sangeet","u":"https://stream.zeno.fm/epylmeu4zf7vv","l":"hindi","s":"","b":128,"f":"","v":5,"c":110},{"n":"Radio Mirchi 98.3 Delhi","u":"https://stream.zeno.fm/wgaznsmt92quv","l":"hindi","s":"Delhi","b":128,"f":"","v":4,"c":108},{"n":"Gazal Radio London","u":"https://streaming.webhostnepal.com/8018/stream","l":"hindi","s":"","b":64,"f":"https://onlineradiohub.com/wp-content/uploads/2023/10/gazal-radio-london-uk.png","v":10,"c":107},{"n":"Radio 24","u":"https://s7.everestcast.com:1155/stream","l":"english","s":"Mahārāshtra","b":128,"f":"","v":5,"c":102},{"n":"RadioNev (24x Hits Music Station)","u":"https://a7.asurahosting.com:8140/radio.mp3","l":"english","s":"Punjab","b":192,"f":"https://www.liveradio.uk/files/images/501591/resized/180x172c/radionev.jpg","v":1,"c":97},{"n":"Bhaktisudha","u":"https://n0a.radiojar.com/cfqyfcspcv8uv","l":"hindi","s":"","b":0,"f":"https://onlineradiohub.com/wp-content/uploads/2023/06/bhakthisudha-hindi.jpg","v":8,"c":94},{"n":"Shaiva Lahari","u":"https://radio.shaivam.org/listen/shaiva-lahari/radio.mp3","l":"english","s":"","b":128,"f":"https://shaivam.org/images/shaivam-logo-2015.png","v":0,"c":86},{"n":"Radio wow bollywood","u":"https://stream.zeno.fm/d22wrdbst5quv.mp3","l":"hindi","s":"","b":128,"f":"","v":11,"c":86},{"n":"Agra Radio","u":"https://stream.zeno.fm/m1krtxpk11zuv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/07/agra-radio-hindi.jpg","v":19,"c":85},{"n":"Radio Mast Marathi","u":"https://stream.zeno.fm/8fqvoovoiwtuv","l":"english","s":"","b":128,"f":"https://ui-avatars.com/api/?name=Radio+Mast+Marathi&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true","v":10,"c":83},{"n":"Radio Gyansthali 89.6 FM","u":"https://streamasiacdn.atc-labs.com/gyansthali.aac","l":"hindi","s":"Uttar Pradesh","b":128,"f":"","v":6,"c":83},{"n":"Sandesh Radio","u":"http://radio.garden/api/ara/content/listen/Myo7zNpV/channel.mp3?1667634784436","l":"hindi","s":"Karnātaka","b":128,"f":"http://www.sanjaydeshpande.com/sanlogo1.jpg","v":1,"c":82},{"n":"radiobadal","u":"https://stream.zeno.fm/nhrtcxg09u8uv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/radiobadal1.jpg","v":17,"c":82},{"n":"bhakti Sagar durga maa","u":"https://stream.zeno.fm/syu0rdutvxhvv","l":"hindi","s":"","b":128,"f":"https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20241003_181756353.jpg?alt=media&token=175d1625-9225-4539-99d0-56481348eb18","v":3,"c":80},{"n":"Bollywood Gold Revivals","u":"https://stream.zenolive.com/0xsvm1nr7a5tv","l":"english","s":"","b":32,"f":"https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fzenolive.com&size=128","v":4,"c":77},{"n":"Pew Hits Desi","u":"https://pewhits.duckdns.org/stream/pewhitsdesi","l":"bollywood","s":"Mahārāshtra","b":128,"f":"","v":4,"c":76},{"n":"bollywooddance","u":"https://drive.uber.radio/uber/bollywooddance/icecast.audio","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/bollywoodradios.jpg","v":9,"c":75},{"n":"Radio Rainbow","u":"https://stream.zeno.fm/m3g97f8eqm0uv","l":"hindi","s":"Bihār","b":128,"f":"https://images.zeno.fm/CNUwLxmDlXPws6Xw276hh6cvB9gQGMQ8K5WykEPafp4/rs:fill:304:304/q:75/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvYWd4emZucGxibTh0YzNSaGRITnlNZ3NTQ2tGMWRHaERiR2xsYm5RWWdJRFEyY25RZ2dnTUN4SU9VM1JoZEdsdmJsQnliMlpwYkdVWWdJRFFoYW5YZ2dzTW9nRUVlbVZ1YncvaW1hZ2UvP3U9MTc5ODAzMjQ1ODAwMA","v":1,"c":72},{"n":"Radio Manpasand","u":"https://c5.radioboss.fm:18125/stream","l":"hindi","s":"","b":256,"f":"https://onlineradiohub.com/wp-content/uploads/2023/08/radio-manpasand-hindi.jpg","v":10,"c":71},{"n":"Radio Maharani","u":"https://streamasiacdn.atc-labs.com/radiomaharani.aac","l":"haryanvi","s":"Haryāna","b":128,"f":"","v":4,"c":71},{"n":"Bollywood Workout","u":"https://drive.uber.radio/uber/bollywoodworkout/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":10,"c":68},{"n":"Anbu FM Hindi","u":"https://stream.zeno.fm/u7yaqq493v8uv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/10/anbu-fm-hindi.jpg","v":10,"c":66},{"n":"Radio DS mumbai","u":"https://streamasiacdn.atc-labs.com/radiods.aac","l":"hindi","s":"","b":96,"f":"","v":7,"c":64},{"n":"RedFlow","u":"https://stream.fixupcare.com/live.mp3","l":"hindi","s":"Gujarāt","b":0,"f":"","v":1,"c":64},{"n":"Radio Rimjhim","u":"https://streamasiacdn.atc-labs.com/radiorimjhim.aac","l":"hindi","s":"","b":64,"f":"","v":9,"c":63},{"n":"Mohabbat Radio","u":"https://stream.zeno.fm/t2ekq8zsgtzuv","l":"hindi","s":"","b":128,"f":"","v":9,"c":63},{"n":"Mukesh Radio","u":"https://stream-014.zeno.fm/mrcz5sus1p8uv","l":"hindi","s":"","b":112,"f":"","v":6,"c":63},{"n":"Radio SD 90.8 FM","u":"http://uk2.internet-radio.com:8066/stream?listening-from-radio-garden=1657423901","l":"hindi","s":"Uttar Pradesh","b":96,"f":"","v":8,"c":62},{"n":"Radio Madhoshi","u":"https://stream.zeno.fm/7rsl8fsccf8uv","l":"hindi","s":"","b":128,"f":"","v":9,"c":61},{"n":"Bollywood Diwali party","u":"https://drive.uber.radio/uber/bollywooddiwali/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":7,"c":60},{"n":"Radio Active 90.4 FM","u":"https://stream.zeno.fm/xwhhyc5nyk8uv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/05/radio-active-90-4-fm.jpg","v":6,"c":60},{"n":"Radio Saptarang","u":"https://stream-58.zeno.fm/ttcsc4tf8yzuv","l":"hindi","s":"","b":64,"f":"","v":5,"c":60},{"n":"Tune India Radio","u":"https://s2.radio.co/se5e166e2f/listen#.mp3","l":"hindi","s":"","b":96,"f":"https://onlineradiohub.com/wp-content/uploads/2023/09/tune-india-radio.jpg","v":6,"c":60},{"n":"My Radio DJ","u":"https://stream.zeno.fm/84h97t3ewg0uv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/07/my-radio-dj.jpg","v":8,"c":60},{"n":"2B! Radio Sangam Shri Ram","u":"http://dard.out.airtime.pro:8000/dard_a","l":"hindi","s":"","b":48,"f":"","v":4,"c":59},{"n":"Bhakti Sangeet","u":"https://stream.zeno.fm/ut3kgm1vsa0uv","l":"english","s":"","b":128,"f":"https://ui-avatars.com/api/?name=Bhakti+Sangeet&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true","v":3,"c":57},{"n":"bollywood Sonu nigam","u":"https://streaming.exclusive.radio/uber/bollywoodsonunigam/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":5,"c":57},{"n":"Bollywood Alka yagnik","u":"https://drive.uber.radio/uber/bollywoodalkayagnik/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":6,"c":57},{"n":"Rangeela Radio","u":"https://rangeelaradio.radioca.st/;","l":"hindi","s":"","b":192,"f":"","v":9,"c":56},{"n":"retrobollywood","u":"https://stream.zeno.fm/g372rxef798uv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/retrobollywood.jpg","v":7,"c":56},{"n":"HARMAN BEASTS","u":"https://stream.zeno.fm/jmi0hwxrgmauv","l":"hindi","s":"","b":128,"f":"","v":3,"c":54},{"n":"Radio Nagpur Live","u":"https://a6.asurahosting.com:8360/radio.mp3","l":"hindi","s":"Mahārāshtra","b":192,"f":"","v":7,"c":54},{"n":"FnF Hindi","u":"https://usa1.fastcast4u.com/proxy/qrekthei?mp=/","l":"hindi","s":"","b":64,"f":"https://hi.fnf.fm/favicon.ico","v":5,"c":53},{"n":"BMZ Radio","u":"https://stream.zeno.fm/uy91e749fv8uv","l":"hindi","s":"","b":128,"f":"https://onlineradiohub.com/wp-content/uploads/2023/09/bmz-radio.jpg","v":14,"c":53},{"n":"Aivox","u":"https://usa14.fastcast4u.com/proxy/aivox?mp=/1","l":"english","s":"Delhi","b":96,"f":"https://pngtree.com/freepng/glitch-numbers-37-vector-on-transparent-background_5994706.html","v":1,"c":53},{"n":"Radio Terna 90.4 FM","u":"https://radio.garden/api/ara/content/listen/MzpZd2nQ/channel.mp3","l":"hindi","s":"","b":64,"f":"","v":6,"c":52},{"n":"mixify","u":"https://server.mixify.in/listen/listen/radio.mp3","l":"hindi","s":"","b":64,"f":"https://radiosindia.com/images/mixify.jpg","v":9,"c":48},{"n":"bollywood Shahrukh khan","u":"https://2.mystreaming.net/uber/bollywoodshahrukhkhan/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":8,"c":47},{"n":"Lyca Radio 1458 AM","u":"https://ads-direct.sharp-stream.com/1458.mp3","l":"hindi","s":"","b":192,"f":"https://onlineradiohub.com/wp-content/uploads/2023/05/lyca-radio-1458-am-hindi.jpg","v":4,"c":46},{"n":"Radio 90.5 FM","u":"https://ice42.securenetsystems.net/CR90","l":"hindi","s":"","b":32,"f":"https://onlineradiohub.com/wp-content/uploads/2023/09/radio-90.5-fm.jpg","v":1,"c":44},{"n":"Bhakti World - Hanuman","u":"http://2bhanuman.out.airtime.pro:8000/2bhanuman_a","l":"hindi","s":"","b":64,"f":"","v":0,"c":44},{"n":"radiorang","u":"https://stream.zeno.fm/n58tt09cqchvv","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/radiorang.jpg","v":9,"c":43},{"n":"4 lobos bollywood radio","u":"https://puma.streemlion.com:4130/stream","l":"hindi","s":"","b":128,"f":"","v":5,"c":43},{"n":"2B! Radio Sangam Ganesha","u":"http://radio2bindia.out.airtime.pro:8000/radio2bindia_a","l":"hindi","s":"","b":48,"f":"","v":3,"c":42},{"n":"HawaMahal Radio","u":"https://stream-154.zeno.fm/csw7fv7sz1zuv?zs=ABfIaXh5T-65UHo9uTNoAQ","l":"hindi","s":"Rājasthān","b":128,"f":"","v":3,"c":42},{"n":"2B! Radio Sangam Devi Maa","u":"http://ibadat.out.airtime.pro:8000/ibadat_a","l":"hindi","s":"","b":64,"f":"","v":1,"c":40},{"n":"NP 24 Radio","u":"https://stream.zeno.fm/8wk1s0pt008uv","l":"hindi","s":"","b":128,"f":"","v":4,"c":40},{"n":"Bhakti World Media - Shiva","u":"http://hot.out.airtime.pro:8000/hot_a","l":"hindi","s":"","b":48,"f":"","v":1,"c":40},{"n":"NAMASTE DJ","u":"http://harmanbeats.duckdns.org:25408/lounge","l":"hindi","s":"","b":0,"f":"","v":3,"c":39},{"n":"asianfeverfm","u":"https://radio.canstream.co.uk:8115/live.mp3","l":"hindi","s":"","b":128,"f":"https://radiosindia.com/images/asianfeverfm.jpg","v":12,"c":39},{"n":"radionamkin","u":"https://stream.zeno.fm/yg1qhsbaqv5tv","l":"hindi","s":"","b":64,"f":"https://radiosindia.com/images/radionamkin.jpg","v":9,"c":39},{"n":"Rocker Radio Geetmala","u":"https://stream.zeno.fm/du9443htcfhvv","l":"hindi","s":"","b":128,"f":"https://zeno.fm/static/icons/apple-icon-120x120.png","v":3,"c":38},{"n":"bolly923fm","u":"https://stream.zeno.fm/k4hwu4qa4qzuv","l":"hindi","s":"","b":256,"f":"https://radiosindia.com/images/bolly923fm.jpg","v":3,"c":38},{"n":"Mahakatha Radio","u":"https://mahakatharadio.com/api/station/live.mp3","l":"english","s":"","b":320,"f":"https://mahakatharadio.com/logo/station-300.png","v":0,"c":38},{"n":"Radio Welcome 90.8fm","u":"https://stream.zeno.fm/2tm4yz0pvxhvv","l":"hindi","s":"","b":96,"f":"","v":6,"c":37},{"n":"Bollywood Shreya ghosal","u":"https://drive.uber.radio/uber/bollywoodshreyaghosal/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":5,"c":37},{"n":"Radio Bollywood Gaane Purane","u":"https://stream.zeno.fm/hem5rrfn07zuv","l":"hindi","s":"","b":128,"f":"","v":2,"c":37},{"n":"DesiZone Radio","u":"https://www.desizoneradio.com/relay1","l":"hindi","s":"","b":128,"f":"","v":3,"c":36},{"n":"Easy 96 Radio","u":"https://ice8.securenetsystems.net/EASY96","l":"hindi","s":"","b":64,"f":"https://onlineradiohub.com/wp-content/uploads/2023/06/easy-96-radio.jpg","v":4,"c":36},{"n":"Radio Krishna","u":"https://millenniumhits.out.airtime.pro:8000/millenniumhits_a?fbclid=IwAR0qP_F8RgDCq3gX8g7U8Dmm_uZedtPrqxCf8iIDAW5Jcd5ktA0XMs6BJu4","l":"hindi","s":"","b":48,"f":"https://radio.garden/public/icons/ios/ios-appicon-152-152.png","v":2,"c":36},{"n":"Shuddh Desi Radio","u":"https://streamer.radio.co/se30891e37/listen","l":"hindi","s":"","b":192,"f":"https://onlineradiohub.com/wp-content/uploads/2023/08/shuddh-desi-radio.jpg","v":6,"c":35},{"n":"Bollywood Vishal Shekhar","u":"https://drive.uber.radio/uber/bollywoodvishalandshekhar/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":3,"c":34},{"n":"Radio Khushbu","u":"https://radio.pblab.in/radiokhushbu","l":"bengali","s":"","b":20,"f":"https://pblab.in/radio-khushbu-logo.jpg","v":1,"c":34},{"n":"Radio Khushi","u":"https://stream.zeno.fm/etf3x2h5rrhvv","l":"hindi","s":"","b":64,"f":"","v":0,"c":34},{"n":"Bollywood Neha kakkar","u":"https://drive.uber.radio/uber/bollywoodneharkakkar/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":3,"c":32},{"n":"Bollywood Armaan malik","u":"https://drive.uber.radio/uber/bollywoodarmaanmalik/icecast.audio","l":"hindi","s":"","b":128,"f":"","v":3,"c":32},{"n":"fnffmbollywood","u":"https://usa1.fastcast4u.com/proxy/qrekthei?mp=/1","l":"hindi","s":"","b":64,"f":"https://radiosindia.com/images/fnffm.jpg","v":4,"c":31},{"n":"sunriseradio","u":"https://stream1.themediasite.co.uk/8070/stream","l":"hindi","s":"","b":320,"f":"https://radiosindia.com/images/sunriseradio.jpg","v":4,"c":31},{"n":"Suno Sharda - 90.8FM","u":"https://streamasiacdn.atc-labs.com/shardaradio.aac","l":"hindi","s":"Uttar Pradesh","b":32,"f":"","v":3,"c":31}];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LANG_LABEL = {hindi:"Hindi",tamil:"Tamil",telugu:"Telugu",malayalam:"Malayalam",kannada:"Kannada",bengali:"Bengali",marathi:"Marathi",punjabi:"Punjabi",gujarati:"Gujarati",odia:"Odia",assamese:"Assamese",english:"English",urdu:"Urdu",haryanvi:"Haryanvi",bollywood:"Bollywood",sanskrit:"Sanskrit"};
+
+let stations = [];
+let cur = -1;
+let playing = false;
+let toastTimer = null;
+let shown = {top:10, hindi:8, tamil:8, other:8};
+let searchQuery = "";
+
+const audio = new Audio();
+audio.preload = "none";
+audio.volume = 0.8;
+
+/* ---------- normalise ---------- */
+function norm(x, i){
+  return {id:"S"+i, n:x.n, u:x.u, l:(x.l||"").toLowerCase(), s:x.s||"", b:x.b||0, f:x.f||"", v:x.v||0, c:x.c||0};
+}
+function playable(x){
+  const u = (x.u||"").toLowerCase();
+  if(!u || u.startsWith("javascript:")) return false;
+  if(u.includes(".m3u8")) return false;
+  if(u.includes("zt=") || u.includes("rj-tok=")) return false;
+  return true;
+}
+const byVotes = (a,b) => (b.v||0) - (a.v||0) || (b.c||0) - (a.c||0);
+
+/* ---------- blocks (4 blocks, psychology copy) ---------- */
+function buildBlocks(){
+  const hindi = stations.filter(x => x.l === "hindi").sort(byVotes);
+  const tamil = stations.filter(x => x.l === "tamil").sort(byVotes);
+  const other = stations.filter(x => x.l !== "hindi" && x.l !== "tamil").sort(byVotes);
+  const top = [...stations].sort(byVotes).slice(0, 10);
+  return [
+    {id:"top", short:"Top 10", kicker:"Block 1 · Social proof", title:"Sabse zyada sune jaane wale",
+     sub:"Log inhi ko baar-baar chunte hain — bheed wahan hi hai jahan sangeet hai.", items: top},
+    {id:"hindi", short:"Hindi", kicker:"Block 2 · Hindi", title:"Hindi · Dil se",
+     sub:"98 stations — Bollywood, 90s, ghazal, bhajan. Jo dil ko chhoo jaye.", items: hindi},
+    {id:"tamil", short:"Tamil", kicker:"Block 3 · Tamil", title:"Tamil · Semma",
+     sub:"125 stations — melody, kuthu, evergreen. Tamil ketta, heart beat.", items: tamil},
+    {id:"other", short:"Baaki", kicker:"Block 4 · Baaki India", title:"Baaki bhashayein",
+     sub:"English, Bengali, Malayalam, Haryanvi — desh ki har ek awaaz.", items: other}
+  ];
+}
+
+/* ---------- render ---------- */
+function rowHTML(x, i, rank){
+  const isCur = cur >= 0 && stations[cur] && stations[cur].id === x.id;
+  const initial = (x.n||"R").trim().charAt(0).toUpperCase();
+  const meta = [LANG_LABEL[x.l]||x.l||"India", x.s, x.b ? x.b+" kbps" : ""].filter(Boolean).join(" · ");
+  const logo = x.f
+    ? `<span class="logo"><img src="${esc(x.f)}" loading="lazy" alt="" onerror="this.style.display='none';this.parentNode.textContent='${esc(initial)}'"></span>`
+    : `<span class="logo">${esc(initial)}</span>`;
+  return `<button class="st${isCur?(playing?' playing':' sel'):''}" data-u="${esc(x.u)}">
+    <span class="rank">${rank}</span>
+    ${logo}
+    <span class="meta"><b>${esc(x.n)}</b><small>${esc(meta)}${x.v ? ` · <span class="votes">♥ ${x.v}</span>` : ""}</small></span>
+    <span class="eq"><i></i><i></i><i></i></span>
+    <span class="playicon">▶</span>
+  </button>`;
+}
+
+function renderHero(){
+  const top = [...stations].sort(byVotes)[0];
+  if(!top) return "";
+  const initial = (top.n||"R").trim().charAt(0).toUpperCase();
+  const logo = top.f
+    ? `<div class="hlogo"><img src="${esc(top.f)}" alt="" onerror="this.style.display='none';this.parentNode.textContent='${esc(initial)}'"></div>`
+    : `<div class="hlogo">${esc(initial)}</div>`;
+  const last = lastStation();
+  const resume = last ? `<div class="resume">Aapne last suna: <b>${esc(last.n)}</b><button data-u="${esc(last.u)}">Wapas suno</button></div>` : "";
+  return `<section class="hero">
+    <span class="tag">✦ Aaj ka top station</span>
+    <h2 class="serif">${esc(top.n)}</h2>
+    <div class="hmeta">${esc((LANG_LABEL[top.l]||top.l||"India") + (top.s ? " · "+top.s : "") + (top.b ? " · "+top.b+" kbps" : ""))}${top.v ? " · ♥ "+top.v : ""}</div>
+    <div class="hrow">${logo}<button class="hbtn" data-u="${esc(top.u)}">▶ Abhi suno</button></div>
+  </section>${resume}`;
+}
+
+function lastStation(){
+  try{
+    const u = localStorage.getItem("br_last");
+    if(!u) return null;
+    return stations.find(s => s.u === u) || null;
+  }catch(e){ return null; }
+}
+
+function renderBlocks(){
+  const blocks = buildBlocks();
+  const q = searchQuery.trim().toLowerCase();
+
+  if(q){
+    const hits = stations.filter(x => (x.n+" "+x.l+" "+x.s+" "+(LANG_LABEL[x.l]||"")).toLowerCase().includes(q)).sort(byVotes);
+    return `<section class="block"><div class="bhead"><div class="bk">Search</div><h2 class="serif">"${esc(searchQuery.trim())}" ke results</h2>
+      <p>${hits.length} stations mile — sabse zyada pasand kiye jaane wale pehle.</p></div>
+      ${hits.length ? hits.map((x,i)=>rowHTML(x,i,i+1)).join("") : '<div class="empty">Koi station nahi mila. Doosra naam ya bhasha try karo.</div>'}
+    </section>`;
+  }
+
+  let html = renderHero();
+  for(const b of blocks){
+    const total = b.items.length;
+    if(!total) continue;
+    const n = Math.min(shown[b.id] ?? 8, total);
+    html += `<section class="block" id="blk-${b.id}">
+      <div class="bhead">
+        <span class="bcount">${total} stations</span>
+        <div class="bk">${b.kicker}</div>
+        <h2 class="serif">${b.title}</h2>
+        <p>${b.sub}</p>
+      </div>
+      ${b.items.slice(0, n).map((x,i)=>rowHTML(x,i,i+1)).join("")}
+      ${n < total ? `<button class="more" data-more="${b.id}">Aur dikhao · ${total - n} stations bache hain ↓</button>` : ""}
+    </section>`;
+  }
+  return html;
+}
+
+function renderNav(){
+  const blocks = buildBlocks();
+  $("#bnav").innerHTML = blocks.map((b, i) =>
+    `<button class="bchip" data-jump="${b.id}"><b>${b.items.length}</b><span>${esc(b.short)}</span></button>`).join("");
+}
+
+function render(){
+  $("#list").innerHTML = renderBlocks();
+  $("#count").textContent = stations.length + " stations · " + buildBlocks().filter(b=>b.items.length).length + " blocks";
+}
+
+/* ---------- playback ---------- */
+function showToast(msg, ms){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = "none", ms || 3500);
+}
+
+function setNowUI(){
+  const x = stations[cur];
+  if(!x) return;
+  $("#pname").textContent = x.n;
+  const initial = (x.n||"R").trim().charAt(0).toUpperCase();
+  $("#plogo").innerHTML = x.f
+    ? `<img src="${esc(x.f)}" alt="" onerror="this.style.display='none';this.parentNode.textContent='${esc(initial)}'">`
+    : initial;
+  const st = $("#pstat");
+  st.textContent = playing ? "● LIVE" : "Paused";
+  st.className = playing ? "live" : "";
+  $("#toggle").textContent = playing ? "⏸" : "▶";
+  if("mediaSession" in navigator && playing){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({title: x.n, artist: "Bharat Radio", album: LANG_LABEL[x.l]||"India"});
+    }catch(e){}
+  }
+}
+
+function playByUrl(u){
+  const idx = stations.findIndex(s => s.u === u);
+  if(idx < 0) return;
+  cur = idx;
+  const x = stations[idx];
+  audio.pause();
+  audio.src = x.u;
+  $("#pstat").textContent = "Loading…";
+  $("#pstat").className = "";
+  $("#toggle").textContent = "⏳";
+  render();
+  audio.play().then(() => {
+    playing = true;
+    setNowUI();
+    render();
+    try{ localStorage.setItem("br_last", x.u); }catch(e){}
+  }).catch(() => {
+    playing = false;
+    setNowUI();
+    render();
+    showToast("Is station ka stream abhi nahi chal raha — agla try karo ya ⟳ dabao", 4500);
+  });
+}
+
+audio.addEventListener("playing", () => { playing = true; setNowUI(); render(); });
+audio.addEventListener("waiting", () => { $("#pstat").textContent = "Buffering…"; });
+audio.addEventListener("stalled", () => { $("#pstat").textContent = "Buffering…"; });
+audio.addEventListener("error", () => {
+  if(!audio.src) return;
+  playing = false;
+  setNowUI();
+  render();
+  showToast("Stream connect nahi ho paya — doosra station try karo", 4000);
+});
+audio.addEventListener("pause", () => {
+  if(playing){ playing = false; setNowUI(); render(); }
+});
+
+function togglePlay(){
+  if(cur < 0){
+    const first = [...stations].sort(byVotes)[0];
+    if(first) playByUrl(first.u);
+    return;
+  }
+  if(playing){
+    audio.pause(); playing = false; setNowUI(); render();
+  } else {
+    if(audio.src && audio.currentTime === 0 && !audio.ended){
+      $("#pstat").textContent = "Loading…";
+      audio.play().then(()=>{ playing = true; setNowUI(); render(); })
+        .catch(()=> showToast("Stream nahi chal raha — agla station try karo", 4000));
+    } else {
+      playByUrl(stations[cur].u);
+    }
+  }
+}
+
+function step(dir){
+  if(!stations.length) return;
+  let i = cur < 0 ? 0 : (cur + dir + stations.length) % stations.length;
+  playByUrl(stations[i].u);
+}
+
+/* ---------- events ---------- */
+$("#bnav").addEventListener("click", e => {
+  const c = e.target.closest("[data-jump]");
+  if(!c) return;
+  const el = document.getElementById("blk-" + c.dataset.jump);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  [...document.querySelectorAll(".bchip")].forEach(x => x.classList.remove("on"));
+  c.classList.add("on");
+});
+
+$("#list").addEventListener("click", e => {
+  const moreBtn = e.target.closest("[data-more]");
+  if(moreBtn){
+    const id = moreBtn.dataset.more;
+    shown[id] = (shown[id] || 8) + 12;
+    render();
+    return;
+  }
+  const btn = e.target.closest("[data-u]");
+  if(!btn) return;
+  const u = btn.dataset.u;
+  const idx = stations.findIndex(s => s.u === u);
+  if(idx < 0) return;
+  if(cur === idx && playing){
+    audio.pause(); playing = false; setNowUI(); render();
+  } else {
+    playByUrl(u);
+  }
+});
+
+$("#q").addEventListener("input", e => {
+  searchQuery = e.target.value || "";
+  render();
+});
+
+$("#toggle").addEventListener("click", togglePlay);
+$("#prev").addEventListener("click", () => step(-1));
+$("#next").addEventListener("click", () => step(1));
+$("#vol").addEventListener("input", e => {
+  audio.volume = e.target.value / 100;
+  try{ localStorage.setItem("br_vol", e.target.value); }catch(err){}
+});
+$("#refresh").addEventListener("click", () => loadLive(true));
+
+/* ---------- live refresh ---------- */
+async function loadLive(manual){
+  if(manual) $("#src").textContent = "Refreshing…";
+  const url = "https://de1.api.radio-browser.info/json/stations/search?countrycode=IN&hidebroken=true&order=clickcount&reverse=true&limit=500";
+  try{
+    const r = await fetch(url, {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    const live = data.map((x,i) => norm({
+      n: x.name, u: x.url_resolved || x.url,
+      l: (x.language||"").split(",")[0].trim(),
+      s: x.state||"", b: x.bitrate||0,
+      f: (x.favicon && x.favicon!=="null") ? x.favicon : "",
+      v: x.votes||0, c: x.clickcount||0
+    }, i)).filter(playable).filter(x => x.n && x.u);
+    const seen = new Set();
+    const uniq = live.filter(x => { if(seen.has(x.u)) return false; seen.add(x.u); return true; });
+    if(!uniq.length) throw new Error("empty");
+    stations = uniq;
+    shown = {top:10, hindi:8, tamil:8, other:8};
+    renderNav(); render();
+    $("#src").textContent = "Live ✓ " + stations.length;
+    showToast("Live list load ho gayi — " + stations.length + " stations", 2500);
+  }catch(err){
+    $("#src").textContent = "Offline list";
+    if(manual) showToast("Live list nahi aa rahi (internet/API). Offline list chal rahi hai.", 4000);
+  }
+}
+
+/* ---------- boot ---------- */
+(function boot(){
+  try{
+    const v = localStorage.getItem("br_vol");
+    if(v !== null){ $("#vol").value = v; audio.volume = v/100; }
+  }catch(e){}
+  stations = STATIONS.map(norm).filter(playable);
+  const seen = new Set();
+  stations = stations.filter(x => { if(seen.has(x.u)) return false; seen.add(x.u); return true; });
+  renderNav();
+  render();
+  $("#src").textContent = "Offline list";
+
+  try{
+    const last = localStorage.getItem("br_last");
+    if(last){
+      const i = stations.findIndex(s => s.u === last);
+      if(i >= 0){ cur = i; setNowUI(); }
+    }
+  }catch(e){}
+
+  loadLive(false);
+})();
+</script>
+</body>
+</html>
